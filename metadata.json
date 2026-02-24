@@ -1,0 +1,8 @@
+{
+  "name": "PoolMaster Pro - Gestão Inteligente",
+  "description": "Plataforma avançada para técnicos de piscinas com IA, meteorologia em tempo real e logística otimizada.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
