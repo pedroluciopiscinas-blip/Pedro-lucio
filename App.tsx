@@ -7,7 +7,6 @@ import { ChemicalCalculator } from './components/ChemicalCalculator';
 import { AIConsultant } from './components/AIConsultant';
 import { HistoryView } from './components/HistoryView';
 import { ServiceRecorder } from './components/ServiceRecorder';
-import { MapView } from './components/MapView';
 import { BudgetManager } from './components/BudgetManager';
 import { ScheduleView } from './components/ScheduleView';
 import { FinanceManager } from './components/FinanceManager';
@@ -15,6 +14,7 @@ import { MaintenanceIssues } from './components/MaintenanceIssues';
 import { GalleryView } from './components/GalleryView';
 import { ChemicalBalanceView } from './components/ChemicalBalanceView';
 import { SettingsView } from './components/SettingsView';
+import { LoginView } from './components/LoginView';
 import { socketService } from './services/socketService';
 import { generateDemoData } from './services/demoData';
 import { Customer, Measurement, View, Budget, VisitStatusRecord, AppSettings } from './types';
@@ -28,12 +28,22 @@ const App: React.FC = () => {
   const [budgets, setBudgets] = useState<Budget[]>([]);
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
   const [userRole, setUserRole] = useState<'admin' | 'employee'>('admin');
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [user, setUser] = useState<any>(null);
   const [selectedCustomerForHistory, setSelectedCustomerForHistory] = useState<string | null>(null);
   const [initialPoolIdForService, setInitialPoolIdForService] = useState<string | undefined>(undefined);
   const isRemoteUpdate = React.useRef(false);
 
   // Initial Load and Socket Connection
   useEffect(() => {
+    const token = localStorage.getItem('pool_auth_token');
+    const savedUser = localStorage.getItem('pool_user');
+    
+    if (token && savedUser) {
+      setIsAuthenticated(true);
+      setUser(JSON.parse(savedUser));
+    }
+
     const socket = socketService.connect();
 
     const savedSettings = localStorage.getItem('pool_app_settings');
@@ -142,6 +152,20 @@ const App: React.FC = () => {
     } else {
       setUserRole('admin');
     }
+  };
+
+  const handleLogin = (token: string, userData: any) => {
+    localStorage.setItem('pool_auth_token', token);
+    localStorage.setItem('pool_user', JSON.stringify(userData));
+    setIsAuthenticated(true);
+    setUser(userData);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('pool_auth_token');
+    localStorage.removeItem('pool_user');
+    setIsAuthenticated(false);
+    setUser(null);
   };
 
   useEffect(() => {
@@ -267,8 +291,6 @@ const App: React.FC = () => {
         return <FinanceManager customers={customers} setCustomers={setCustomers} measurements={measurements} />;
       case 'gallery':
         return <GalleryView measurements={measurements} customers={customers} setMeasurements={setMeasurements} />;
-      case 'map':
-        return <MapView customers={customers} />;
       case 'budgets':
         return <BudgetManager customers={customers} setCustomers={setCustomers} budgets={budgets} setBudgets={setBudgets} />;
       case 'calculator':
@@ -297,11 +319,16 @@ const App: React.FC = () => {
     }
   };
 
+  if (!isAuthenticated) {
+    return <LoginView onLogin={handleLogin} />;
+  }
+
   return (
     <Layout 
       currentView={currentView} 
       setView={(v) => { setCurrentView(v); if(v !== 'history') setSelectedCustomerForHistory(null); if(v !== 'record-service') setInitialPoolIdForService(undefined); }}
       userRole={userRole}
+      onLogout={handleLogout}
     >
       {renderView()}
     </Layout>

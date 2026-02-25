@@ -44,7 +44,8 @@ import {
   ArrowRight,
   TrendingUp,
   Euro,
-  Printer
+  Printer,
+  Flame
 } from 'lucide-react';
 
 interface Props {
@@ -120,7 +121,10 @@ export const CustomerManager: React.FC<Props> = ({ customers, setCustomers, meas
   const initialPoolState: Partial<Pool> = {
     name: 'Piscina Principal', volume: 20000, type: 'fibra', installation: 'encastrada',
     equipment: { 
-      electrolysisBrand: '', electrolysisModel: '', phDoserBrand: '', phDoserModel: '', otherTreatment: '',
+      electrolysisBrand: '', electrolysisModel: '', phDoserBrand: '', phDoserModel: '', 
+      chlorineDoserBrand: '', chlorineDoserModel: '', 
+      pumpBrand: '', pumpModel: '', filterBrand: '', filterModel: '',
+      otherTreatment: '',
       treatmentType: 'Cloro', heatPumpBrand: '', heatPumpModel: '', electricResistanceBrand: '', electricResistanceModel: '', otherHeating: ''
     }
   };
@@ -214,6 +218,12 @@ export const CustomerManager: React.FC<Props> = ({ customers, setCustomers, meas
         electrolysisModel: newPool.equipment?.electrolysisModel || '',
         phDoserBrand: newPool.equipment?.phDoserBrand || '',
         phDoserModel: newPool.equipment?.phDoserModel || '',
+        chlorineDoserBrand: newPool.equipment?.chlorineDoserBrand || '',
+        chlorineDoserModel: newPool.equipment?.chlorineDoserModel || '',
+        pumpBrand: newPool.equipment?.pumpBrand || '',
+        pumpModel: newPool.equipment?.pumpModel || '',
+        filterBrand: newPool.equipment?.filterBrand || '',
+        filterModel: newPool.equipment?.filterModel || '',
         otherTreatment: newPool.equipment?.otherTreatment || '',
         heatPumpBrand: newPool.equipment?.heatPumpBrand || '',
         heatPumpModel: newPool.equipment?.heatPumpModel || '',
@@ -427,6 +437,24 @@ export const CustomerManager: React.FC<Props> = ({ customers, setCustomers, meas
                      {/* Equipamentos Adicionais se existirem */}
                      {(newCust.pools?.[0]?.equipment?.electrolysisBrand || newCust.pools?.[0]?.equipment?.phDoserBrand || newCust.pools?.[0]?.equipment?.heatPumpBrand) && (
                         <div className="pt-6 border-t border-blue-100 grid grid-cols-1 md:grid-cols-2 gap-6">
+                           {newCust.pools?.[0]?.equipment?.pumpBrand && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Settings size={16} className="text-gray-600" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Bomba Filtração</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.pumpBrand} {newCust.pools[0].equipment.pumpModel}</p>
+                                 </div>
+                              </div>
+                           )}
+                           {newCust.pools?.[0]?.equipment?.filterBrand && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Filter size={16} className="text-blue-400" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Filtro</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.filterBrand} {newCust.pools[0].equipment.filterModel}</p>
+                                 </div>
+                              </div>
+                           )}
                            {newCust.pools?.[0]?.equipment?.electrolysisBrand && (
                               <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
                                  <Zap size={16} className="text-orange-500" />
@@ -442,6 +470,42 @@ export const CustomerManager: React.FC<Props> = ({ customers, setCustomers, meas
                                  <div>
                                     <p className="text-[8px] font-black text-gray-400 uppercase">Doseadora pH</p>
                                     <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.phDoserBrand} {newCust.pools[0].equipment.phDoserModel}</p>
+                                 </div>
+                              </div>
+                           )}
+                           {newCust.pools?.[0]?.equipment?.chlorineDoserBrand && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Droplets size={16} className="text-red-500" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Doseadora Cloro</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.chlorineDoserBrand} {newCust.pools[0].equipment.chlorineDoserModel}</p>
+                                 </div>
+                              </div>
+                           )}
+                           {newCust.pools?.[0]?.equipment?.heatPumpBrand && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Thermometer size={16} className="text-orange-600" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Bomba de Calor</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.heatPumpBrand} {newCust.pools[0].equipment.heatPumpModel}</p>
+                                 </div>
+                              </div>
+                           )}
+                           {newCust.pools?.[0]?.equipment?.electricResistanceBrand && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Zap size={16} className="text-yellow-500" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Resistência Elétrica</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.electricResistanceBrand} {newCust.pools[0].equipment.electricResistanceModel}</p>
+                                 </div>
+                              </div>
+                           )}
+                           {newCust.pools?.[0]?.equipment?.otherHeating && (
+                              <div className="flex items-center gap-4 bg-white/50 p-4 rounded-2xl">
+                                 <Flame size={16} className="text-red-500" />
+                                 <div>
+                                    <p className="text-[8px] font-black text-gray-400 uppercase">Outro Aquecimento</p>
+                                    <p className="text-xs font-bold text-gray-700">{newCust.pools[0].equipment.otherHeating}</p>
                                  </div>
                               </div>
                            )}
@@ -783,6 +847,181 @@ export const CustomerManager: React.FC<Props> = ({ customers, setCustomers, meas
                       <option value="UV">UV</option>
                       <option value="Ozono">Ozono</option>
                     </select>
+                  </div>
+                </div>
+                
+                {/* Equipamento Técnico */}
+                <div className="pt-6 border-t border-gray-100 space-y-6">
+                  <h4 className="text-xs font-black text-blue-600 uppercase tracking-[0.3em] flex items-center gap-3">
+                    <Zap size={16} /> Equipamento Técnico
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Eletrólise */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Eletrólise de Sal</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.electrolysisBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, electrolysisBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.electrolysisModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, electrolysisModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Doseadora pH */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Doseadora de pH</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.phDoserBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, phDoserBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.phDoserModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, phDoserModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Doseadora Cloro */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Doseadora de Cloro</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.chlorineDoserBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, chlorineDoserBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.chlorineDoserModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, chlorineDoserModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Bomba Filtração */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Bomba de Filtração</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.pumpBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, pumpBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.pumpModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, pumpModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Filtro */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Filtro</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.filterBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, filterBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.filterModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, filterModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Aquecimento */}
+                <div className="pt-6 border-t border-gray-100 space-y-6">
+                  <h4 className="text-xs font-black text-orange-600 uppercase tracking-[0.3em] flex items-center gap-3">
+                    <Thermometer size={16} /> Sistema de Aquecimento
+                  </h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {/* Bomba Calor */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Bomba de Calor</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.heatPumpBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, heatPumpBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.heatPumpModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, heatPumpModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Resistência */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Resistência Elétrica</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.electricResistanceBrand}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, electricResistanceBrand: e.target.value}})}
+                          placeholder="Marca"
+                        />
+                        <input 
+                          type="text" 
+                          className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                          value={newPool.equipment?.electricResistanceModel}
+                          onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, electricResistanceModel: e.target.value}})}
+                          placeholder="Modelo"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Outros */}
+                    <div className="space-y-4 p-6 bg-gray-50 rounded-[32px] border border-gray-100 md:col-span-2">
+                      <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-2">Outros Sistemas de Aquecimento</p>
+                      <input 
+                        type="text" 
+                        className="w-full p-4 rounded-2xl bg-white border border-gray-100 focus:border-blue-500 outline-none font-bold text-xs"
+                        value={newPool.equipment?.otherHeating}
+                        onChange={e => setNewPool({...newPool, equipment: {...newPool.equipment!, otherHeating: e.target.value}})}
+                        placeholder="Ex: Painéis Solares, Trocador de Calor..."
+                      />
+                    </div>
                   </div>
                 </div>
               </section>

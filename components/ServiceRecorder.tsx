@@ -48,7 +48,9 @@ import {
   Image as ImageIcon,
   Play,
   FolderOpen,
-  Layers
+  Layers,
+  Filter,
+  Thermometer
 } from 'lucide-react';
 
 const COMPANY_PROFILE = {
@@ -303,7 +305,10 @@ export const ServiceRecorder: React.FC<Props> = ({ customers, onAddCustomer, onS
         installation: 'encastrada',
         equipment: {
           treatmentType: 'Cloro',
-          electrolysisBrand: '', electrolysisModel: '', phDoserBrand: '', phDoserModel: '', otherTreatment: '',
+          electrolysisBrand: '', electrolysisModel: '', phDoserBrand: '', phDoserModel: '', 
+          chlorineDoserBrand: '', chlorineDoserModel: '', 
+          pumpBrand: '', pumpModel: '', filterBrand: '', filterModel: '',
+          otherTreatment: '',
           heatPumpBrand: '', heatPumpModel: '', electricResistanceBrand: '', electricResistanceModel: '', otherHeating: ''
         }
       }]
@@ -524,6 +529,41 @@ export const ServiceRecorder: React.FC<Props> = ({ customers, onAddCustomer, onS
                          <p className="text-[8px] md:text-[10px] font-black text-blue-600 uppercase tracking-[0.2em] mb-1 md:mb-2">Cliente Selecionado na Agenda</p>
                          <h4 className="text-2xl md:text-3xl font-black text-gray-900 uppercase italic leading-none">{selectedCustomer.name}</h4>
                          <p className="text-[10px] md:text-xs font-bold text-gray-400 mt-1 md:mt-2 uppercase flex items-center gap-1.5 md:gap-2"><Droplets size={12} className="md:w-3.5 md:h-3.5 text-cyan-400" /> {selectedPool?.name} • {(selectedPool?.volume || 0)/1000} m³</p>
+                         
+                         {(selectedPool?.equipment?.electrolysisBrand || selectedPool?.equipment?.phDoserBrand || selectedPool?.equipment?.chlorineDoserBrand || selectedPool?.equipment?.pumpBrand || selectedPool?.equipment?.filterBrand || selectedPool?.equipment?.heatPumpBrand) && (
+                           <div className="mt-4 flex flex-wrap gap-2">
+                             {selectedPool.equipment.electrolysisBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-blue-600 flex items-center gap-1 border border-blue-100">
+                                 <Zap size={10} /> {selectedPool.equipment.electrolysisBrand}
+                               </span>
+                             )}
+                             {selectedPool.equipment.phDoserBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-orange-600 flex items-center gap-1 border border-orange-100">
+                                 <Droplets size={10} /> pH: {selectedPool.equipment.phDoserBrand}
+                               </span>
+                             )}
+                             {selectedPool.equipment.chlorineDoserBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-red-600 flex items-center gap-1 border border-red-100">
+                                 <Droplets size={10} /> Cl: {selectedPool.equipment.chlorineDoserBrand}
+                               </span>
+                             )}
+                             {selectedPool.equipment.pumpBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-gray-600 flex items-center gap-1 border border-gray-100">
+                                 <Settings size={10} /> {selectedPool.equipment.pumpBrand}
+                               </span>
+                             )}
+                             {selectedPool.equipment.filterBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-blue-400 flex items-center gap-1 border border-blue-100">
+                                 <Filter size={10} /> {selectedPool.equipment.filterBrand}
+                               </span>
+                             )}
+                             {selectedPool.equipment.heatPumpBrand && (
+                               <span className="bg-white/50 px-2 py-1 rounded-lg text-[7px] font-black uppercase text-orange-500 flex items-center gap-1 border border-orange-100">
+                                 <Thermometer size={10} /> {selectedPool.equipment.heatPumpBrand}
+                               </span>
+                             )}
+                           </div>
+                         )}
                       </div>
                     ) : (
                       <div className="space-y-4 md:space-y-6">

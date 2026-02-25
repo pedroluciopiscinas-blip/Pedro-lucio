@@ -19,7 +19,8 @@ import {
   AlertTriangle,
   Image as ImageIcon,
   FlaskConical,
-  Settings
+  Settings,
+  LogOut
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -27,9 +28,10 @@ interface LayoutProps {
   currentView: View;
   setView: (view: View) => void;
   userRole: 'admin' | 'employee';
+  onLogout?: () => void;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children, currentView, setView, userRole }) => {
+export const Layout: React.FC<LayoutProps> = ({ children, currentView, setView, userRole, onLogout }) => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   const allNavItems = [
@@ -42,7 +44,6 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentView, setView, 
     { id: 'alerts', label: 'Alertas', icon: Truck },
     { id: 'finance', label: 'Finanças', icon: Wallet },
     { id: 'gallery', label: 'Galeria', icon: ImageIcon },
-    { id: 'map', label: 'Mapa', icon: MapIcon },
     { id: 'budgets', label: 'Orçamentos', icon: FileText },
     { id: 'calculator', label: 'Calculadora', icon: Calculator },
     { id: 'history', label: 'Histórico', icon: History },
@@ -106,9 +107,18 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentView, setView, 
               </button>
             );
           })}
+
+          {onLogout && (
+            <button 
+              onClick={onLogout}
+              className="w-full flex items-center gap-4 px-5 py-4 rounded-2xl font-black text-xs uppercase tracking-widest text-red-400 hover:bg-red-500/10 transition-all mt-8"
+            >
+              <LogOut size={18} /> Sair da Conta
+            </button>
+          )}
         </nav>
 
-        <div className="p-6">
+        <div className="p-6 space-y-3">
           <div className="p-6 bg-gradient-to-br from-orange-400 to-orange-600 rounded-[32px] text-white shadow-2xl shadow-orange-500/20 relative overflow-hidden group">
             <div className="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-125 transition-transform">
                <Waves size={80} />

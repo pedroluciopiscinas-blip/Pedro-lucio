@@ -44,6 +44,12 @@ export interface Pool {
     electrolysisModel: string;
     phDoserBrand: string;
     phDoserModel: string;
+    chlorineDoserBrand: string;
+    chlorineDoserModel: string;
+    pumpBrand: string;
+    pumpModel: string;
+    filterBrand: string;
+    filterModel: string;
     otherTreatment: string;
     treatmentType: string;
     heatPumpBrand: string;
@@ -163,4 +169,4 @@ export interface AppSettings {
   reportCustomization: DocumentCustomization;
 }
 
-export type View = 'dashboard' | 'customers' | 'calculator' | 'ai-expert' | 'history' | 'record-service' | 'map' | 'budgets' | 'schedule' | 'finance' | 'alerts' | 'malfunctions' | 'gallery' | 'chemical-balance' | 'settings';
+export type View = 'dashboard' | 'customers' | 'calculator' | 'ai-expert' | 'history' | 'record-service' | 'budgets' | 'schedule' | 'finance' | 'alerts' | 'malfunctions' | 'gallery' | 'chemical-balance' | 'settings';
